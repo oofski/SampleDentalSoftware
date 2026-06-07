@@ -23,7 +23,7 @@ win:
       arch:
         - x64
   icon: build/icon.ico
-  artifactName: ${productName}-Setup-${version}.${ext}
+  artifactName: MockDental-Setup-${version}.${ext}
 
 # NSIS installer: per-user friendly, lets the user pick the directory, and
 # creates Start Menu + desktop shortcuts. No admin rights required.
