@@ -1,0 +1,79 @@
+/* Patient list + chart styles */
+
+.patient-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.balance-pos {
+  color: var(--danger);
+  font-weight: 650;
+}
+.balance-zero {
+  color: var(--text-subtle);
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filters-bar .search {
+  flex: 1;
+  min-width: 240px;
+}
+
+/* Patient chart header */
+.chart-header {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.chart-id {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.chart-id .kv {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.chart-id .kv .k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-subtle);
+  font-weight: 650;
+}
+.chart-id .kv .v {
+  font-size: 13px;
+  font-weight: 550;
+}
+.alert-flags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.info-grid .ig-k {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.info-grid .ig-v {
+  font-size: 13px;
+  font-weight: 550;
+  text-align: right;
+}
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

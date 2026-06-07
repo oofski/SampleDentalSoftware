@@ -1,0 +1,261 @@
+/* Scheduling module */
+
+.sched-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.date-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.date-nav button:hover {
+  background: var(--surface-3);
+}
+.date-label {
+  font-weight: 650;
+  font-size: 15px;
+  min-width: 168px;
+  text-align: center;
+}
+
+/* ---- Day calendar grid ---- */
+.cal {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cal-gutter {
+  width: 60px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding-top: 44px;
+}
+.cal-hour {
+  height: 51px;
+  position: relative;
+  font-size: 10.5px;
+  color: var(--text-subtle);
+  text-align: right;
+  padding-right: 8px;
+  font-weight: 600;
+}
+.cal-hour span {
+  position: relative;
+  top: -7px;
+}
+.cal-cols {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+}
+.cal-col {
+  flex: 1;
+  min-width: 150px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.cal-col:last-child {
+  border-right: none;
+}
+.cal-col-head {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  z-index: 2;
+}
+.cal-col-head .pname {
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.cal-col-head .pprod {
+  font-size: 10.5px;
+  color: var(--text-subtle);
+}
+.cal-grid {
+  position: relative;
+}
+.cal-hline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border);
+}
+.cal-hline.half {
+  border-top-style: dashed;
+  opacity: 0.5;
+}
+.cal-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--rose);
+  z-index: 5;
+}
+.cal-now::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.appt {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-radius: var(--r-sm);
+  padding: 4px 7px;
+  overflow: hidden;
+  cursor: pointer;
+  border-left: 3px solid var(--brand-500);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  font-size: 11.5px;
+  z-index: 3;
+  transition: box-shadow 0.1s ease, transform 0.05s ease;
+}
+.appt:hover {
+  box-shadow: var(--shadow-md);
+  z-index: 4;
+}
+.appt.dragging {
+  opacity: 0.5;
+}
+.appt .appt-name {
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appt .appt-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appt.block {
+  background: repeating-linear-gradient(45deg, var(--surface-3), var(--surface-3) 6px, #eef1f5 6px, #eef1f5 12px);
+  border-left-color: var(--slate-400);
+  color: var(--text-muted);
+}
+.appt.completed {
+  background: #f0fdf4;
+  border-left-color: var(--success);
+}
+.appt.cancelled,
+.appt.noshow {
+  opacity: 0.6;
+}
+.appt.cancelled .appt-name {
+  text-decoration: line-through;
+}
+.appt-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ---- Week view ---- */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+.week-day {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+}
+.week-day.today {
+  border-color: var(--brand-400);
+  box-shadow: var(--ring);
+}
+.week-day-head {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.week-day-head:hover {
+  background: var(--surface-2);
+}
+.week-appts {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  max-height: 320px;
+}
+.week-appt {
+  font-size: 10.5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border-left: 3px solid var(--brand-500);
+  background: var(--surface-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Panels (waitlist/recall/etc.) ---- */
+.density-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.density-cell {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px;
+}
+.density-bar {
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.conflict-warn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--danger-bg);
+  color: #b91c1c;
+  padding: 9px 12px;
+  border-radius: var(--r);
+  font-size: 12.5px;
+  font-weight: 550;
+}

@@ -1,0 +1,44 @@
+appId: com.mockdental.app
+productName: Mock Dental
+copyright: Copyright © 2026 Mock Dental
+
+directories:
+  output: release
+  buildResources: build
+
+# Only ship what the app actually needs at runtime: the compiled renderer and
+# the Electron main/preload scripts. Source and tooling are excluded.
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.png
+  - package.json
+
+# The application is fully offline. Disable any update/publish behaviour.
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+# NSIS installer: per-user friendly, lets the user pick the directory, and
+# creates Start Menu + desktop shortcuts. No admin rights required.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mock Dental
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+
+# Portable build is also handy for clinics that cannot install software.
+# (Uncomment to additionally produce a single-exe portable build.)
+# portable:
+#   artifactName: ${productName}-Portable-${version}.${ext}

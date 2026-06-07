@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Page-specific styles (dashboard, scheduling, charting, etc.)
+   ========================================================================== */
+
+/* ---- Dashboard --------------------------------------------------------- */
+.greeting h1 {
+  font-size: 23px;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Agenda list ------------------------------------------------------- */
+.agenda {
+  display: flex;
+  flex-direction: column;
+}
+.agenda-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 8px;
+  border-radius: var(--r);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.agenda-row:hover {
+  background: var(--surface-2);
+}
+.agenda-time {
+  width: 74px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+}
+.agenda-time .ampm {
+  font-size: 10.5px;
+  color: var(--text-subtle);
+  font-weight: 600;
+}
+.attention-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 8px;
+  border-radius: var(--r);
+  cursor: pointer;
+}
+.attention-item:hover {
+  background: var(--surface-2);
+}
+.attention-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.attention-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---- Coming-soon placeholder ------------------------------------------ */
+.soon-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px 30px;
+  gap: 14px;
+}
+.soon-hero .soon-mark {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--r-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-50), #e0f2fe);
+  color: var(--brand-600);
+}
+.soon-hero .soon-mark svg {
+  width: 34px;
+  height: 34px;
+}
+.soon-feature {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.soon-feature .sf-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r);
+  background: var(--surface-3);
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.soon-feature.locked {
+  opacity: 0.92;
+}
+
+/* ---- Generic list rows ------------------------------------------------- */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-row:last-child {
+  border-bottom: none;
+}
+
+/* ---- Two-pane (master/detail) ----------------------------------------- */
+.split {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

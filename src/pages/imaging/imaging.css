@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Imaging & Radiology — module-local styles.
+   Only novel rules live here; layout/typography reuse global utilities.
+   ========================================================================== */
+
+/* ---- Mock radiograph rendering ---------------------------------------- */
+.rad-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0a0d13;
+}
+
+/* ---- Filters ----------------------------------------------------------- */
+.img-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.type-chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 6px 11px;
+  border-radius: var(--r-full);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.type-chip:hover:not(:disabled) {
+  border-color: var(--brand-400);
+  color: var(--text);
+}
+.type-chip.active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+.type-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tc-count {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  border-radius: var(--r-full);
+  padding: 0 6px;
+  min-width: 18px;
+  text-align: center;
+}
+.type-chip.active .tc-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* ---- Patient scope banner --------------------------------------------- */
+.patient-scope {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  margin-bottom: 16px;
+}
+
+/* ---- Compare mode banner ---------------------------------------------- */
+.cmp-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--brand-200);
+  background: var(--brand-50);
+  color: var(--brand-800);
+  border-radius: var(--r-lg);
+  margin-bottom: 16px;
+}
+.cmp-banner svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-600);
+}
+
+.btn.is-on {
+  border-color: var(--brand-500);
+  color: var(--brand-700);
+  background: var(--brand-50);
+}
+
+/* ---- Gallery grouping -------------------------------------------------- */
+.img-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.img-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+.img-group-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+  gap: 14px;
+}
+
+/* ---- Image card -------------------------------------------------------- */
+.img-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.img-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.img-card.is-selected {
+  border-color: var(--brand-500);
+  box-shadow: var(--ring);
+}
+.img-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
+  background: #0a0d13;
+  cursor: pointer;
+  overflow: hidden;
+}
+.img-type-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e2e8f0;
+  background: rgba(10, 13, 19, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1px 7px;
+  border-radius: var(--r-full);
+  backdrop-filter: blur(2px);
+}
+.img-anno-flag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: var(--r-full);
+  background: var(--brand-500);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-meta {
+  padding: 9px 11px 11px;
+}
+.compare-pick {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.compare-pick:hover {
+  border-color: var(--brand-400);
+  color: var(--brand-600);
+}
+.compare-pick.active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+
+/* ---- Viewer ------------------------------------------------------------ */
+.viewer {
+  display: grid;
+  grid-template-columns: 1fr 268px;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .viewer {
+    grid-template-columns: 1fr;
+  }
+}
+.viewer-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.viewer-surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #0a0d13;
+  border: 1px solid var(--border);
+}
+.viewer-surface.is-placing {
+  cursor: crosshair;
+}
+.viewer-stagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Annotation overlay sits above the radiograph, fills the surface. */
+.anno-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.anno-text {
+  font-family: var(--font);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 0.6px;
+}
+
+/* ---- Viewer side panel ------------------------------------------------- */
+.viewer-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100%;
+}
+.vs-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.vs-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+}
+.vs-slider input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--brand-600);
+}
+.vs-slider input[type='range']:disabled {
+  opacity: 0.5;
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: all 0.12s ease;
+}
+.tool-btn:hover {
+  border-color: var(--brand-400);
+  color: var(--text);
+}
+.tool-btn.active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+
+.color-row {
+  display: flex;
+  gap: 8px;
+}
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.swatch:hover {
+  transform: scale(1.08);
+}
+.swatch.active {
+  border-color: var(--text);
+  box-shadow: var(--ring);
+}
+
+.anno-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.anno-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.anno-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.icon-x {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-xs);
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-x:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---- Compare modal ----------------------------------------------------- */
+.cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .cmp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.cmp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.cmp-pane {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+.cmp-img {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: #0a0d13;
+}
+.cmp-cap {
+  padding: 10px 12px;
+}
+
+/* ---- Capture modal ----------------------------------------------------- */
+.capture-dev {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.capture-dev-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r);
+  background: var(--brand-50);
+  color: var(--brand-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.capture-dev > div:nth-child(2) {
+  flex: 1;
+}
+.capture-preview {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  padding: 12px;
+  background: var(--surface-2);
+}
+.capture-preview .rad-svg {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+}

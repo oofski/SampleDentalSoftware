@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Inventory & Supply Management — module-local styles.
+   Only novel rules live here; layout/typography reuse the global classes.
+   ========================================================================== */
+
+/* Toolbar above the supplies table: search + category filter + actions. */
+.inv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.inv-toolbar .search {
+  flex: 1;
+  min-width: 220px;
+}
+.inv-toolbar .select {
+  width: auto;
+  min-width: 150px;
+}
+
+/* Compact in-cell quantity stepper (+ / − around the current count). */
+.inv-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.inv-stepper .inv-qty {
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+/* Slim stock bar shown under the quantity (qty vs par*2). */
+.inv-stockbar {
+  width: 110px;
+}
+.inv-stockbar .progress {
+  height: 6px;
+  margin-top: 5px;
+}
+
+/* Quiet "view only" pill shown when the user lacks manageInventory. */
+.inv-readonly {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 5px 11px;
+}
+.inv-readonly svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Reorder-needed panel: one block per preferred supplier. */
+.inv-reorder-group {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  background: var(--surface);
+}
+.inv-reorder-group + .inv-reorder-group {
+  margin-top: 12px;
+}
+.inv-reorder-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+/* Equipment cards grid. */
+.inv-equip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (max-width: 1100px) {
+  .inv-equip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.inv-equip-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inv-equip-card.is-flagged {
+  border-color: var(--warning-bg);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.inv-equip-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.inv-equip-meta .em-k {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.inv-equip-meta .em-v {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* "Spend by supplier" horizontal bars. */
+.inv-spend-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+}
+.inv-spend-row + .inv-spend-row {
+  border-top: 1px solid var(--border);
+}
+.inv-spend-label {
+  width: 150px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.inv-spend-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.inv-spend-track > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--brand-500);
+}
+.inv-spend-amt {
+  width: 96px;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lines table inside the purchase-order modal. */
+.inv-po-totalrow td {
+  font-weight: 700;
+  border-top: 2px solid var(--border-strong);
+}
+
+/* Right-aligned cluster of row action buttons in the supplies table. */
+.inv-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}

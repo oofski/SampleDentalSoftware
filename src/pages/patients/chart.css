@@ -1,0 +1,207 @@
+/* Odontogram + periodontal charting */
+
+.odontogram {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 6px;
+  overflow-x: auto;
+}
+.arch {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+.arch.lower {
+  margin-top: 4px;
+}
+.tooth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  padding: 3px 2px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.tooth:hover {
+  background: var(--surface-3);
+}
+.tooth.selected {
+  background: var(--brand-50);
+  box-shadow: inset 0 0 0 1.5px var(--brand-400);
+}
+.tooth-num {
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+}
+.tooth.has-tx .tooth-num {
+  color: var(--text);
+}
+.quad-gap {
+  width: 14px;
+}
+
+.tooth-editor .cond-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  font-size: 12px;
+  font-weight: 550;
+}
+.tooth-editor .cond-chip button {
+  border: none;
+  background: none;
+  display: flex;
+  color: var(--text-subtle);
+  padding: 2px;
+  border-radius: 50%;
+}
+.tooth-editor .cond-chip button:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.surface-toggle {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.surface-toggle button {
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.surface-toggle button.on {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.legend .li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.legend .sw {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+}
+
+/* ---- Perio chart ---- */
+.perio {
+  overflow-x: auto;
+  font-family: var(--font-mono);
+}
+.perio table {
+  border-collapse: collapse;
+  font-size: 10.5px;
+}
+.perio th,
+.perio td {
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 0;
+}
+.perio .rowlabel {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0 8px;
+  white-space: nowrap;
+  text-align: right;
+  background: var(--surface-2);
+}
+.perio .toothcol {
+  width: 46px;
+}
+.perio .num {
+  font-weight: 650;
+  color: var(--text);
+  background: var(--surface-2);
+  padding: 3px 0;
+}
+.perio .sites {
+  display: flex;
+}
+.perio .site {
+  width: 15.3px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.perio .site:hover {
+  background: var(--brand-50);
+}
+.perio .site.deep {
+  color: #fff;
+  background: var(--danger);
+  font-weight: 700;
+}
+.perio .site.mod {
+  color: #fff;
+  background: var(--amber);
+  font-weight: 700;
+}
+.perio .site.bleed::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rose);
+  transform: translate(8px, -8px);
+}
+.perio-site-wrap {
+  position: relative;
+}
+
+/* ---- SOAP notes ---- */
+.soap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.soap-k {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
